@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Marathon Insurance Group - Trusted insurance brokers in Ontario for car, home, and business insurance">
+    <title>Marathon Insurance Group | Ontario Insurance Brokers</title>
+    <style>
+        :root {
+            --primary: #1d2e59;  /* Dark blue */
+            --secondary: #f1642f; /* Orange */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(29,46,89,0.8), rgba(29,46,89,0.8)), url('https://www.marathoninsurance.ca/wp-content/uploads/2025/07/insurance-agent-and-landlord-discussing-insurance-policies.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #e05516;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(241,100,47,0.3);
+        }
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+        }
+        .map {
+            height: 400px;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Marathon <span>Insurance</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>The Insurance Designed for Life</h2>
+            <p>Protect what matters most to you. Keep your loved ones and everything you've worked hard for safe.</p>
+            <a href="tel:+19058893616" class="btn">Get a Free Quote</a>
+        </div>
+    </section>
+
+    <section class="container">
+<h1>Home Insurance Ontario: Everything You Need to Know</h1>
+
+    <p>
+      Owning a home is one of the most significant investments most people will make in their lifetime, and protecting that investment is essential. In Ontario, homeowners face unique risks ranging from harsh winter storms to unexpected water damage, theft, and fire incidents. That is why having the right insurance coverage is crucial. A comprehensive policy not only protects the physical structure of your home but also provides financial security for your belongings and liability coverage if accidents occur on your property. Understanding the details of <a href="https://www.marathoninsurance.ca/home-insurance/">home insurance ontario</a> helps homeowners make informed decisions, ensuring peace of mind and safeguarding their most valuable assets.
+    </p>
+        <img src="https://www.marathoninsurance.ca/wp-content/uploads/2025/07/insurance-agent-and-landlord-discussing-insurance-policies.webp" alt="Insurance services" class="about-img">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+            </div>
+<h2>Why Home Insurance Is Essential in Ontario</h2>
+    <p>
+      Unlike auto insurance, home insurance is not legally required by the Ontario government. However, most lenders will not approve a mortgage without proof of coverage. Beyond satisfying mortgage requirements, home insurance is a critical layer of protection. It covers unexpected situations such as fire damage, storm damage, and theft, ensuring that homeowners do not face overwhelming financial burdens. In addition, liability coverage provides protection if someone is injured on your property or if you accidentally cause damage to someone else’s property. Without home insurance, one unfortunate event could have devastating financial consequences.
+    </p>
+
+    <h2>What Does Home Insurance in Ontario Typically Cover?</h2>
+    <p>
+      Home insurance policies are generally divided into different categories of coverage. The primary one is dwelling coverage, which protects the structure of your home against risks like fire, lightning, and windstorms. Personal property coverage protects belongings inside your home, such as furniture, electronics, clothing, and appliances. Liability coverage is another important component, as it safeguards you if you are found legally responsible for injuries or property damage. Many policies also include additional living expenses, covering hotel stays and food costs if your home becomes uninhabitable due to a covered peril. These core elements create a well-rounded protection plan for Ontario homeowners.
+    </p>
+
+    <h2>Optional Add-Ons for Better Protection</h2>
+    <p>
+      While standard home insurance policies provide a strong foundation, many homeowners choose to add extra coverage for greater peace of mind. One common endorsement is sewer backup coverage, which protects against damage caused by overflowing or backed-up drains. Overland water coverage is also increasingly popular, especially as flooding events have become more frequent across Ontario. Other add-ons may include identity theft protection, home business coverage, or extended protection for expensive items like jewelry or artwork. Customizing a policy with these add-ons allows homeowners to tailor their coverage to their specific risks and lifestyle.
+    </p>
+
+    <h2>Factors That Affect Home Insurance Rates</h2>
+    <p>
+      Insurance companies in Ontario determine home insurance premiums based on several key factors. The location of your home is one of the most significant considerations—urban areas with higher crime rates or regions prone to flooding may result in higher premiums. The age and condition of your home also play a role, as older homes may come with more maintenance risks. Insurers will also consider the replacement cost of your home, the type of heating system you use, and whether you have protective features such as alarm systems or fire sprinklers. Additionally, a homeowner’s claims history can greatly influence premiums, with frequent claims often leading to higher costs.
+    </p>
+
+    <h2>How to Save Money on Home Insurance</h2>
+    <p>
+      While home insurance is essential, there are ways to reduce the cost without sacrificing coverage. Bundling your home insurance with auto or life insurance policies often results in significant discounts. Installing security systems, smoke detectors, and water leak sensors can also lower premiums by reducing risk. Increasing your deductible—the amount you pay out of pocket before insurance kicks in—can further decrease monthly costs, though it’s important to ensure the deductible remains affordable. Shopping around and comparing quotes from different providers is another effective way to find competitive rates. Maintaining a claims-free history is also one of the best ways to keep premiums low.
+    </p>
+
+    <h2>Regional Considerations Across Ontario</h2>
+    <p>
+      The cost and type of home insurance coverage needed can vary widely depending on where you live in Ontario. For example, homes in northern Ontario may be more susceptible to damage caused by extreme winter conditions, while homes in southern Ontario might face greater risks of flooding. Urban homeowners may encounter higher premiums due to increased risks of theft, while rural homeowners may need specialized coverage for properties with unique features such as wells or septic systems. Understanding the unique risks associated with your region helps in choosing the right level of coverage.
+    </p>
+
+    <h2>The Role of Insurance Brokers in Ontario</h2>
+    <p>
+      With so many insurance options available, navigating the market on your own can feel overwhelming. That is where insurance brokers come in. Unlike agents who represent a single insurance provider, brokers work with multiple companies, giving them the ability to find tailored coverage that best suits your needs and budget. They can explain complicated policy details, help identify discounts, and advocate for you during the claims process. For Ontario homeowners, working with a broker can simplify the process of finding affordable and effective coverage while ensuring no critical details are overlooked.
+    </p>
+
+    <h2>Common Misconceptions About Home Insurance</h2>
+    <p>
+      Many homeowners believe that home insurance automatically covers everything, but this is not the case. For example, most standard policies do not cover damage caused by earthquakes or flooding unless you specifically add endorsements. Similarly, normal wear and tear or poor maintenance issues are not covered. Another common misconception is that the market value of a home is the same as the replacement cost. In reality, insurance is based on the cost to rebuild your home, not its selling price. Understanding these differences ensures you are not caught off guard in the event of a claim.
+    </p>
+
+    <h2>Filing a Home Insurance Claim in Ontario</h2>
+    <p>
+      If you experience damage to your home, knowing how to file a claim can make the process smoother. Start by documenting the damage with photos or videos and contacting your insurance provider as soon as possible. Most insurers require you to report the incident promptly, and delays could complicate the process. An adjuster will then assess the damage and determine the settlement amount based on your policy coverage. Keeping records of all expenses related to the incident, such as repair receipts or hotel stays, will help ensure you are fully reimbursed. Being proactive and organized can make claim resolution faster and less stressful.
+    </p>
+
+    <h2>Trends Shaping the Future of Home Insurance in Ontario</h2>
+    <p>
+      The home insurance industry is evolving to meet the challenges of a changing world. Climate change has increased the frequency and severity of weather-related claims, prompting insurers to adjust coverage and rates. At the same time, technology is reshaping the industry, with smart home devices now being used to reduce risks and monitor claims in real time. Insurers are also offering more personalized policies based on data and analytics, giving homeowners the ability to customize coverage like never before. As these trends continue, Ontario homeowners can expect more innovative options and potentially greater flexibility in their insurance choices.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      Home insurance in Ontario is more than just a requirement for mortgage approval—it is a vital safeguard for one of your most valuable assets. From covering structural damage and protecting belongings to offering liability coverage and additional living expenses, a strong policy provides security and peace of mind. While costs vary depending on location, property details, and coverage choices, homeowners can take steps to manage premiums effectively. By understanding coverage options, exploring add-ons, and working with trusted brokers, Ontarians can secure the right protection for their homes. Ultimately, home insurance ensures that no matter what unexpected events occur, you and your family are financially protected and well-prepared.
+    </p>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Insurance Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-car"></i>
+                <h3>Car Insurance Ontario</h3>
+                <p>Comprehensive auto insurance coverage tailored to Ontario drivers at competitive rates.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-home"></i>
+                <h3>Home Insurance Ontario</h3>
+                <p>Protect your home and belongings with customizable homeowners insurance policies.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-search-location"></i>
+                <h3>Insurance Brokers Near Me</h3>
+                <p>Local insurance experts helping you find the best coverage options in your area.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-building"></i>
+                <h3>Commercial Insurance</h3>
+                <p>Complete business insurance solutions to protect your company and assets.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-umbrella"></i>
+                <h3>Tenant Insurance</h3>
+                <p>Affordable protection for renters covering personal property and liability.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heart"></i>
+                <h3>Life Insurance</h3>
+                <p>Financial security for your loved ones with flexible life insurance options.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--text-dark);">Our insurance experts are ready to help you find the perfect coverage for your needs.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p><strong>Phone:</strong> +1 (905) 889-3616</p>
+                <p><strong>Email:</strong> info@marathoninsurance.ca</p>
+                <p><strong>Address:</strong> 1 West Pearce St #300, Richmond Hill, ON L4B 3K3, Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:+19058893616" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5754.77398150525!2d-79.383972!3d43.84780700000001!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2b35869b38ed%3A0xcb240a5cc83fffd0!2sMarathon%20Insurance%20Group!5e0!3m2!1sen!2sin!4v1735373755998!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Marathon</h3>
+                    <p>Trusted insurance brokers helping Ontario residents and businesses find the right coverage since 1959.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Insurance Services</h3>
+                    <p>Auto Insurance</p>
+                    <p>Home Insurance</p>
+                    <p>Commercial Insurance</p>
+                    <p>Life Insurance</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p>+1 (905) 889-3616</p>
+                    <p>info@marathoninsurance.ca</p>
+                    <p>1 West Pearce St #300</p>
+                    <p>Richmond Hill, ON</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Marathon Insurance Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
